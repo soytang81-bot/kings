@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Checkout — kingsVault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">kings<span>VAULT</span></a>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a href="index.html" class="btn btn-outline btn-sm">Storefront</a>
+        <a href="service.html" class="btn btn-outline btn-sm">Services</a>
+        <a href="orders.html" class="btn btn-outline btn-sm">Orders</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-card">
+    <span class="badge">Secure Multi-Item Checkout</span>
+    <h2 style="margin-bottom:14px;">Complete Your Payment</h2>
+
+    <div id="checkoutLineItems" style="background:#fafafa;border:1px solid #e6e6e6;padding:12px;border-radius:6px;margin-bottom:14px;"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding:10px 12px;background:#fff8f0;border:1px solid #ffe0be;border-radius:6px;">
+      <strong>Total Payable</strong>
+      <span id="payTotalAmount" style="font-size:1.25rem;font-weight:800;color:#f68b1e;">₦0</span>
+    </div>
+
+    <form id="paymentPageForm">
+      <div class="form-group">
+        <label for="payEmail">Buyer Email or WhatsApp *</label>
+        <input type="text" id="payEmail" required placeholder="e.g. customer@email.com or 080..." />
+      </div>
+
+      <div class="form-group">
+        <label for="payMethod">Payment Method</label>
+        <select id="payMethod">
+          <option value="Bank Transfer">Bank Transfer (Moniepoint / Wema)</option>
+          <option value="Debit Card">Debit Card</option>
+          <option value="USDT (TRC20)">USDT (TRC20)</option>
+        </select>
+      </div>
+
+      <div style="background:#f5f5f5;border:1px solid #e6e6e6;padding:10px;border-radius:6px;font-size:0.82rem;margin-bottom:14px;">
+        <strong>Bank Transfer Details:</strong> Account: <code>8104927361</code> • Bank: Moniepoint • Name: JumiaVault Digital
+      </div>
+
+      <button type="submit" class="btn btn-orange" style="width:100%;">Confirm Payment & Place Order</button>
+    </form>
+
+    <div id="paySuccess" style="display:none;margin-top:16px;padding:14px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;">
+      <strong style="color:#1b873f;">Payment Recorded!</strong>
+      <p id="payRefText" style="font-size:0.88rem;margin:6px 0 10px;"></p>
+      <a href="orders.html" class="btn btn-dark btn-sm">View Order History</a>
+    </div>
+  </div>
+
+  <script src="database.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const singleItem = getCheckoutItem();
+      const cartItems = getCart();
+      const itemsToPay = singleItem
+        ? [{ ...singleItem, qty: 1 }]
+        : cartItems;
+
+      const listEl = document.getElementById('checkoutLineItems');
+      const totalEl = document.getElementById('payTotalAmount');
+
+      if (!itemsToPay.length) {
+        listEl.innerHTML = `<p style="font-size:0.86rem;color:#666;">Your cart is empty. <a href="index.html" style="color:#f68b1e;font-weight:700;">Browse accounts & services</a></p>`;
+        totalEl.textContent = formatNaira(0);
+        return;
+      }
+
+      const total = itemsToPay.reduce((sum, i) => sum + Number(i.price) * Number(i.qty || 1), 0);
+      totalEl.textContent = formatNaira(total);
+
+      listEl.innerHTML = itemsToPay
+        .map(
+          (i) => `
+          <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #ececec;font-size:0.88rem;">
+            <div>
+              <strong>${i.title}</strong>
+              <div style="font-size:0.76rem;color:#666;">${i.type} • Qty: ${i.qty || 1}</div>
+            </div>
+            <strong>${formatNaira(Number(i.price) * Number(i.qty || 1))}</strong>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('paymentPageForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!itemsToPay.length) return;
+
+        const ref = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+        const summaryTitle =
+          itemsToPay.length === 1
+            ? itemsToPay[0].title
+            : `${itemsToPay.length} Items (${itemsToPay.map((x) => x.title).join(', ')})`;
+
+        addOrder({
+          orderId: ref,
+          itemTitle: summaryTitle,
+          type: itemsToPay.length > 1 ? 'Cart Bundle' : itemsToPay[0].type,
+          amount: total,
+          method: document.getElementById('payMethod').value,
+          contact: document.getElementById('payEmail').value.trim(),
+          status: 'Paid / Processing',
+          date: new Date().toLocaleDateString()
+        });
+
+        clearCart();
+        clearCheckoutItem();
+        updateCartBadge();
+
+        document.getElementById('payRefText').textContent = `Order ${ref} (${formatNaira(total)}) has been saved.`;
+        document.getElementById('paySuccess').style.display = 'block';
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>

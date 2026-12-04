@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders — kingsVault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">kings<span>VAULT</span></a>
+      <div style="display:flex;gap:8px;">
+        <a href="index.html" class="btn btn-outline btn-sm">Storefront</a>
+        <a href="service.html" class="btn btn-outline btn-sm">Services</a>
+        <a href="payment.html" class="btn btn-orange btn-sm">New Payment</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-card wide-card">
+    <h2 style="margin-bottom:14px;">Order History</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Item / Service</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Method</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="ordersTableBody"></tbody>
+    </table>
+  </div>
+
+  <script src="database.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const orders = getOrders();
+    const tbody = document.getElementById('ordersTableBody');
+    tbody.innerHTML = orders.length
+      ? orders
+          .map(
+            (o) => `
+          <tr>
+            <td><strong>${o.orderId}</strong></td>
+            <td>${o.itemTitle}</td>
+            <td>${o.type}</td>
+            <td>${formatNaira(o.amount)}</td>
+            <td>${o.method}</td>
+            <td>${o.status}</td>
+          </tr>
+        `
+          )
+          .join('')
+      : `<tr><td colspan="6" style="text-align:center;color:#666;">No orders yet. Pick an item on the storefront or service page.</td></tr>`;
+  </script>
+</body>
+</html>

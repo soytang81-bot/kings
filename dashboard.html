@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — kingsVault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">kings<span>VAULT</span></a>
+      <div style="display:flex;gap:8px;">
+        <a href="index.html" class="btn btn-outline btn-sm">Storefront</a>
+        <a href="service.html" class="btn btn-outline btn-sm">Services</a>
+        <a href="orders.html" class="btn btn-outline btn-sm">Orders</a>
+        <a href="admin.html" class="btn btn-orange btn-sm">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-card wide-card">
+    <h2 id="dashWelcome">Welcome</h2>
+    <p id="dashMeta" style="color:#666;margin-bottom:18px;"></p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+      <div style="background:#fff8f0;border:1px solid #ffe0be;padding:16px;border-radius:6px;">
+        <small>Accounts in Catalog</small>
+        <div id="statAccounts" style="font-size:1.5rem;font-weight:800;">0</div>
+      </div>
+      <div style="background:#f5f5f5;border:1px solid #e6e6e6;padding:16px;border-radius:6px;">
+        <small>Demo Services</small>
+        <div id="statServices" style="font-size:1.5rem;font-weight:800;">0</div>
+      </div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:16px;border-radius:6px;">
+        <small>Total Orders</small>
+        <div id="statOrders" style="font-size:1.5rem;font-weight:800;">0</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="database.js"></script>
+  <script>
+    const user = getCurrentUser();
+    document.getElementById('dashWelcome').textContent = `Welcome, ${user.name}`;
+    document.getElementById('dashMeta').textContent = `${user.email} • Role: ${user.role}`;
+    document.getElementById('statAccounts').textContent = getAccounts().length;
+    document.getElementById('statServices').textContent = getServices().length;
+    document.getElementById('statOrders').textContent = getOrders().length;
+  </script>
+</body>
+</html>

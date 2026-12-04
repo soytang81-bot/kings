@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kingsVault — Social Accounts & Services Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-strip">⚡ Flash Deals on Verified WhatsApp, Facebook, TikTok & X Accounts + Demo Services</div>
+
+  <header class="main-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">kings<span>VAULT</span></a>
+
+      <div class="search-bar">
+        <input type="text" id="globalSearch" placeholder="Search WhatsApp, Facebook, TikTok, Twitter, or services..." />
+        <button class="btn btn-orange" id="searchBtn">Search</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="dashboard.html" class="btn btn-outline btn-sm">Dashboard</a>
+        <a href="orders.html" class="btn btn-outline btn-sm">Orders</a>
+        <a href="admin.html" class="btn btn-dark btn-sm">Admin</a>
+      </div>
+    </div>
+
+    <nav class="sub-nav">
+      <div class="container sub-nav-inner">
+        <a href="index.html" class="active">Storefront</a>
+        <a href="service.html">Demo Services & Pricing</a>
+        <a href="payment.html">Payment Checkout</a>
+        <a href="orders.html">My Orders</a>
+        <a href="admin.html">Manage Listings</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <aside class="side-box">
+        <h4 style="margin-bottom:10px;font-size:0.9rem;">Categories</h4>
+        <ul class="cat-list">
+          <li><button class="active" data-cat="ALL">All Platforms</button></li>
+          <li><button data-cat="WhatsApp">WhatsApp</button></li>
+          <li><button data-cat="Facebook">Facebook</button></li>
+          <li><button data-cat="TikTok">TikTok</button></li>
+          <li><button data-cat="Twitter">Twitter / X</button></li>
+          <li><button data-cat="Instagram">Instagram</button></li>
+        </ul>
+      </aside>
+
+      <div class="hero-banner">
+        <span class="badge" style="width:fit-content;">Official Digital Store</span>
+        <h1>Verified Social Accounts & Growth Services</h1>
+        <p>Browse ready-to-use social profiles and demo setup services with clear Naira pricing and instant checkout.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="#accountsSection" class="btn btn-orange">Shop Accounts</a>
+          <a href="service.html" class="btn btn-outline">View Demo Services</a>
+        </div>
+      </div>
+
+      <aside class="right-promo">
+        <div class="promo-tile">
+          <h4>Instant Payment Flow</h4>
+          <p>Pick an item or service and pay seamlessly on our payment page.</p>
+        </div>
+        <div class="promo-tile">
+          <h4>Demo Services Included</h4>
+          <p>WhatsApp funnels, TikTok packs, Facebook audits & X setups.</p>
+        </div>
+        <a href="admin.html" class="btn btn-dark btn-sm">+ Add New Listing</a>
+      </aside>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="accountsSection" class="section-block">
+      <div class="section-bar">
+        <span>🔥 Featured Social Media Accounts</span>
+        <span>Verified Stock</span>
+      </div>
+      <div class="products-grid" id="accountsGrid"></div>
+    </section>
+
+    <section id="servicesSection" class="section-block">
+      <div class="section-bar dark-bar">
+        <span>🛠️ Demo Social Media Services (With Pricing)</span>
+        <a href="service.html" style="color:#f68b1e;font-size:0.85rem;">Open Service Page →</a>
+      </div>
+      <div class="products-grid" id="servicesGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">kingsVault Social Storefront • Demo UI & Payment System</div>
+  </footer>
+
+  <script src="database.js"></script>
+  <script src="script.js"></script>
+</body>
+<div class="cart-drawer-backdrop" id="cartDrawerBackdrop">
+  <aside class="cart-drawer">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e6e6;padding-bottom:12px;">
+        <h3>Shopping Cart</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeCartDrawer()">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItemsList"></div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartDrawerTotal">₦0</span>
+      </div>
+      <button type="button" class="btn btn-orange" style="width:100%;" onclick="goToCartCheckout()">
+        Proceed to Payment
+      </button>
+    </div>
+  </aside>
+</div>
+<button type="button" class="btn btn-orange btn-sm cart-btn" onclick="openCartDrawer()">
+  🛒 Cart <span class="cart-badge" data-cart-count>0</span>
+</button>
+</html>

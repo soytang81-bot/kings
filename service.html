@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Services & Pricing — kingsVault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">kings<span>VAULT</span></a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-outline btn-sm">Storefront</a>
+        <a href="dashboard.html" class="btn btn-outline btn-sm">Dashboard</a>
+        <a href="orders.html" class="btn btn-outline btn-sm">Orders</a>
+        <a href="payment.html" class="btn btn-orange btn-sm">Payment</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top:20px;">
+    <section class="section-block">
+      <div class="section-bar">
+        <span>🛠️ Demo Social Media Services & Fixed Pricing</span>
+        <span>Select & Pay</span>
+      </div>
+      <div class="products-grid" id="servicesGrid"></div>
+    </section>
+  </main>
+
+  <script src="database.js"></script>
+  <script src="script.js"></script>
+</body>
+<div class="cart-drawer-backdrop" id="cartDrawerBackdrop">
+  <aside class="cart-drawer">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e6e6;padding-bottom:12px;">
+        <h3>Shopping Cart</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeCartDrawer()">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItemsList"></div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartDrawerTotal">₦0</span>
+      </div>
+      <button type="button" class="btn btn-orange" style="width:100%;" onclick="goToCartCheckout()">
+        Proceed to Payment
+      </button>
+    </div>
+  </aside>
+</div>
+<button type="button" class="btn btn-orange btn-sm cart-btn" onclick="openCartDrawer()">
+  🛒 Cart <span class="cart-badge" data-cart-count>0</span>
+</button>
+</html>

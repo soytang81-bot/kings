@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — kingsVault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">kings<span>VAULT</span></a>
+      <a href="index.html" class="btn btn-outline btn-sm">View Storefront</a>
+    </div>
+  </header>
+
+  <div class="page-card">
+    <span class="badge">Admin Manager</span>
+    <h2 style="margin-bottom:14px;">Add Social Account or Service</h2>
+
+    <form id="adminAddForm">
+      <div class="form-group">
+        <label>Listing Type</label>
+        <select id="admType">
+          <option value="Account">Social Account</option>
+          <option value="Service">Demo Service</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Platform</label>
+        <select id="admPlatform">
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Facebook">Facebook</option>
+          <option value="TikTok">TikTok</option>
+          <option value="Twitter">Twitter</option>
+          <option value="Instagram">Instagram</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Title *</label>
+        <input type="text" id="admTitle" required placeholder="e.g. Aged 2020 WhatsApp Account or TikTok Setup" />
+      </div>
+      <div class="form-group">
+        <label>Price (₦ NGN) *</label>
+        <input type="number" id="admPrice" required min="100" placeholder="25000" />
+      </div>
+      <div class="form-group">
+        <label>Specs / Details *</label>
+        <input type="text" id="admSpecs" required placeholder="e.g. Clean history • Instant transfer" />
+      </div>
+      <button type="submit" class="btn btn-orange" style="width:100%;">Save to Database</button>
+    </form>
+    <p id="admMsg" style="margin-top:10px;font-weight:700;color:#1b873f;"></p>
+  </div>
+
+  <script src="database.js"></script>
+  <script>
+    document.getElementById('adminAddForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('admType').value;
+      const platform = document.getElementById('admPlatform').value;
+      const title = document.getElementById('admTitle').value.trim();
+      const price = Number(document.getElementById('admPrice').value);
+      const specs = document.getElementById('admSpecs').value.trim();
+
+      if (type === 'Account') {
+        const list = getAccounts();
+        list.unshift({
+          id: 'ACC-' + Date.now(),
+          platform,
+          title,
+          oldPrice: Math.round(price * 1.2),
+          price,
+          specs
+        });
+        saveAccounts(list);
+      } else {
+        const list = getServices();
+        list.unshift({
+          id: 'SRV-' + Date.now(),
+          platform,
+          title,
+          price,
+          delivery: '24-48 Hours',
+          description: specs
+        });
+        saveServices(list);
+      }
+
+      document.getElementById('admMsg').textContent = `Saved "${title}"! Check index.html or service.html.`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
